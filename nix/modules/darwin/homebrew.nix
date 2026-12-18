@@ -10,6 +10,11 @@
     global.brewfile = true;
     # nix-darwin passes --zap --force-cleanup, which needs Homebrew 5+.
     onActivation.cleanup = "zap";
+    # Every switch refreshes Homebrew and upgrades what is outdated, so the
+    # CLIs it installs do not sit on the version they were first installed at.
+    # Casks that update themselves are left to do so.
+    onActivation.autoUpdate = true;
+    onActivation.upgrade = true;
 
     brews = [
       "protobuf"
