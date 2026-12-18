@@ -39,8 +39,8 @@ in
     # launchd socket (`--supervised` wants fd 3) and just crash-loops. gpg
     # starts the agent on demand from this config instead.
     home.file.".gnupg/gpg-agent.conf".text = ''
-      default-cache-ttl 34560000
-      max-cache-ttl 34560000
+      default-cache-ttl 28800
+      max-cache-ttl 86400
       pinentry-program ${
         lib.getExe (if pkgs.stdenv.hostPlatform.isDarwin then pkgs.pinentry_mac else pkgs.pinentry-curses)
       }

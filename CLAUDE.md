@@ -18,7 +18,9 @@ Read `README.md` for the layout and runbooks before changing anything.
   via `sops`.
 - This repository is public. Employer and client names, server addresses,
   internal hostnames and non-personal email addresses go in the private half,
-  never here, not even in comments or commit messages.
+  never here, not even in comments or commit messages. The pre-commit and
+  commit-msg hooks enforce this from `deny-list.txt` in the private half;
+  never bypass them with `--no-verify`, and add new names to that list.
 - Never run `darwin-rebuild switch`; it needs sudo
   and changes the live machine. `darwin-rebuild build` and `nix eval` are fine.
 - Do not add flake inputs or Homebrew casks without being asked.

@@ -54,7 +54,9 @@ language I work in.
 - **One JS package manager, enforced.** `npm`, `npx` and `yarn` resolve to
   pnpm, so every project shares one content-addressed store.
 - **Checked before it lands.** `nix flake check` evaluates the host and runs
-  nixfmt and deadnix; the same hooks run on commit.
+  nixfmt and deadnix. On commit, gitleaks scans the staged changes and a
+  second hook rejects any file or commit message that matches a deny list of
+  names and addresses, which itself lives in the private half.
 
 ## Layout
 

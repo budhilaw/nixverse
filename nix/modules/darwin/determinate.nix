@@ -9,10 +9,10 @@
   determinateNix = {
     enable = true;
     customSettings = {
-      trusted-users = [
-        "root"
-        "budhilaw"
-      ];
+      # Only root. A trusted user can tell the daemon to use any substituter
+      # or builder, which is root by another name; the caches this machine
+      # needs are listed below instead.
+      trusted-users = [ "root" ];
       extra-substituters = [
         "https://budhilaw.cachix.org"
         "https://nix-community.cachix.org"

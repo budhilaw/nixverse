@@ -570,11 +570,11 @@
     "private": {
       "flake": false,
       "locked": {
-        "lastModified": 1797588163,
-        "narHash": "sha256-Jw23yKP56rq2NUP/PiZSpzbbQeqgLZ79e2pvauw/Bys=",
+        "lastModified": 1797590237,
+        "narHash": "sha256-WybmL61PGBNfw8UQkGe3Rv8wvlbdA3G13zBuEywtlmA=",
         "ref": "refs/heads/main",
-        "rev": "42e22203a2b2e14e0528eda9d4975c2728d8f84f",
-        "revCount": 1,
+        "rev": "0bd48cd7b41159f0405e36d5522d03b3850a97a1",
+        "revCount": 2,
         "type": "git",
         "url": "file:///Users/budhilaw/.config/nixverse-private"
       },

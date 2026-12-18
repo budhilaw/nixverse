@@ -1,8 +1,21 @@
 # `nix develop ~/.config/nixverse#<name>` (or the `nd <name>` fish function).
+{ inputs, ... }:
+
 {
   perSystem =
     { pkgs, config, ... }:
     let
+      # Fails when a file or commit message names something that belongs in
+      # the private half. The list itself lives there, so it stays private.
+      noPrivateNames = pkgs.writeShellScript "no-private-names" ''
+        if ${pkgs.gnugrep}/bin/grep -n -i -I -E \
+          -f <(${pkgs.gnugrep}/bin/grep -vE '^(#|$)' ${inputs.private}/deny-list.txt) \
+          -- "$@"; then
+          echo "A private name or address was found: it belongs in nixverse-private." >&2
+          exit 1
+        fi
+      '';
+
       goShell =
         {
           go,
@@ -70,6 +83,21 @@
       pre-commit.settings.hooks = {
         nixfmt.enable = true;
         deadnix.enable = true;
+        # Keys, tokens and other generic secrets in staged changes.
+        gitleaks.enable = true;
+        no-private-names = {
+          enable = true;
+          name = "no private names";
+          entry = "${noPrivateNames}";
+          language = "system";
+        };
+        no-private-names-in-message = {
+          enable = true;
+          name = "no private names in the commit message";
+          entry = "${noPrivateNames}";
+          language = "system";
+          stages = [ "commit-msg" ];
+        };
       };
 
       devShells = {
